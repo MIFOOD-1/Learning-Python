@@ -2287,3 +2287,174 @@ b = 4
 # print(help(str.replace))
 # print(help(''.replace))
 # print(help(ord))
+#-------------------------------------------------------------------------------
+# def times(x, y):
+#     return x * y
+
+# print(times(2, 4))
+
+# x = times
+# print(x(2, 10))
+
+# x = times(2, 4)
+# print(x)
+
+# print(times('NI', 4))
+
+
+# def intersect(seq1, seq2):
+#     res = []
+#     for x in seq1:
+#         if x in seq2:
+#             res.append(x)
+#     return res
+
+# s1 = 'SPAM'
+# s2 = "SCAM"
+# print(intersect(s1, s2))
+
+# def intersect(seq1, seq2):
+#     res = []
+#     for x in seq1:
+#         if x in seq2:
+#             res.append(x)
+#     print(res)
+#     return res
+
+# intersect('rog', 'rob')
+
+# x = intersect([1, 2, 3], (1, 4))
+# print(x)
+
+#-------------------------------------------------------------------------------
+
+# X = 99
+# def f1():
+#     X = 88
+#     def f2():
+#         print(X)
+#     f2()
+# f1()
+
+# X = 99
+# def f1():
+#     X = 88
+#     f2()
+
+# def f2():
+#     print(X)
+
+# f1()
+
+
+# X = 99
+# def f1():
+#     X = 88
+#     f2(X)
+
+# def f2(X):
+#     print(X)
+
+# f1()
+
+
+# def f1():
+#     X = 88
+#     def f2():
+#         print(X)
+#     return f2
+
+# action = f1()
+# action()
+
+#----------------------------------------
+
+# def maker(N):
+#     def action(X):
+#         return X ** N
+#     return action
+
+# f = maker(2)
+# print(f)
+
+# print(f(3))
+# print(f(4))
+
+# g = maker(3)
+# print(g(3))
+# print(g(4))
+
+# def maker(N):
+#     return lambda X: X ** N
+# h = maker(3)
+# print(h(4))
+
+# def f1():
+#     x = 88
+#     f2(x)
+# def f2(x):
+#     print(x)
+
+# f1()
+# f2(10)
+
+
+# def func():
+#     x =  4
+#     action = (lambda n: x ** n)
+#     return action
+# x = func()
+# print(x(2))
+
+
+# def func():
+#     x =  4
+#     action = (lambda n, x=x: x ** n)
+#     return action
+# x = func()
+# print(x(2))
+
+
+# def makeActions():
+#     acts = []
+#     for i in range(5):
+#         acts.append(lambda x: i ** x)
+#     return acts
+
+# acts = makeActions()
+# print(acts[0])
+# print(acts[0](2))
+# print(acts[0](4))
+# print(acts[1](2))
+# print(acts[2](2))
+
+# def makeActions():
+#     acts = []
+#     for i in range(5):
+#         acts.append(lambda x, i=i: i ** x)
+#     return acts
+
+# acts = makeActions()
+# print(acts[0](2))
+# print(acts[1](2))
+# print(acts[2](2))
+
+#-------------------------------------------
+
+# def tester(start):
+#     state = start
+#     def nested(label):
+#         print(label, state)
+#     return nested
+# F = tester(0)
+# F('spam')
+
+
+# def tester(start):
+#     state = start
+#     def nested(label):
+#         print(label, state)
+#         state += 1
+#     return nested
+# F = tester(0)
+# F('spam')
