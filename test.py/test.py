@@ -2458,3 +2458,72 @@ b = 4
 #     return nested
 # F = tester(0)
 # F('spam')
+
+# def tester(start):
+#     state = start
+#     def nested(label):
+#         nonlocal state
+#         print(label, state)
+#         state += 1
+#     return nested
+# F = tester(0)
+# F('spam')
+# F.state           #error
+
+# def tester(start):
+#     global state
+#     state = start
+
+#     def nested(label):
+#         global state
+#         print(label, state)
+#         state += 1
+#     return nested
+
+# F = tester(0)
+# F('spam')
+# print(state)
+# F('eggs')
+# G = tester(42)
+# G('toast')
+# F('ham')
+
+# class tester:
+#     def __init__(self, start):
+#         self.state = start
+#     def nested(self, label):
+#         print(label, self.state)
+#         self.state += 1
+# F = tester(0)
+# F.nested('spam')
+# F.nested('ham')
+
+# G = tester(42)
+# G.nested('bacon')
+# F.nested('eggs')
+
+# class tester:
+#     def __init__(self, start):
+#         self.state = start
+#     def __call__(self, label):
+#         print(label, self.state)
+#         self.state += 1
+# H = tester(99)
+# H('juice')
+# H('pancakes')
+
+
+def tester(start):
+    def nested(label):
+        print(label, nested.state)
+
+        nested.state += 1
+    nested.state = start
+    return nested
+
+F = tester(0)
+F.lol = 100000
+print(F.lol)
+F('spam')
+F('ham')
+print(F.state)
