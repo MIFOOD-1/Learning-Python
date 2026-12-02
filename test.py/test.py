@@ -2513,17 +2513,178 @@ b = 4
 # H('pancakes')
 
 
-def tester(start):
-    def nested(label):
-        print(label, nested.state)
+# def tester(start):
+#     def nested(label):
+#         print(label, nested.state)
 
-        nested.state += 1
-    nested.state = start
-    return nested
+#         nested.state += 1
+#     nested.state = start
+#     return nested
 
-F = tester(0)
-F.lol = 100000
-print(F.lol)
-F('spam')
-F('ham')
-print(F.state)
+# F = tester(0)
+# F.lol = 100000
+# print(F.lol)
+# F('spam')
+# F('ham')
+# print(F.state)
+
+#-----------------------------------
+
+# def f(a):
+#     a = 99
+# b = 88
+# f(b)
+# print(b)
+
+
+# def changer(a, b):
+#     a = 2
+#     b[0] = 'spam'
+# X = 1
+# L = [1, 2]
+# changer(X, L)
+# print(X, L)
+
+
+# def multiple(x, y):
+#     x = 2
+#     y = [3, 4]
+#     return x, y
+# X = 1
+# L = [1, 2]
+# X, L = multiple(X, L)
+# print(X, L)
+# print(X)
+# print(L)
+
+# def f(a, b, c): print(a,b,c)
+# f(1,2,3)
+# # f(c=3, b=2, a=1)
+# # f(c=1, b=2, a=3)
+# f(1, c=3, b=2)
+# # f(c=3, b=2, 1)                #error
+# def f(a= 1, b=2, c=3): print(a,b,c)
+# f(4,5)
+# def f(a, b=2, c=3): print(a,b,c)
+# f(1,3)
+
+# def f(*args): print(args)
+# f()
+# f(1)
+# f(1, 2, 3, 4)
+# def f(a, *args): print(args, a)
+# f(1232131231, 1, 2, 3, [1,2,3])
+
+# def f(**args): print(args)
+# f()
+# f(a=1, b=2)
+
+# def f(a, *pargs, **kargs): print(a, pargs, kargs)
+# f(1, 2, 3, x=1, y=2)
+
+# def func(a, b, c, d): print(a,b, c, d)
+# args = (1, 2)
+# args += (3, 4)
+# func(*args)
+
+# args = {'a': 1, 'b': 2, 'c': 3}
+# args['d'] = 4
+# func(**args)
+
+# func(*(1, 2), **{'d': 4, 'c':3})
+# func(1, *(2,3), **{'d':4})
+# func(1, *(2, 3), d=4)
+# func(1, *(2,), c=3, **{'d':4})
+
+# func((1,2), *(1,2), 10)
+# func(*(1,2), 10, **{'d': 2})
+
+# def knowly(a, *b, c):
+#     print(a, b, c)
+# knowly(1, 2, c=3)
+# knowly(a=1, c=3)
+# knowly(1, 2, 3)
+
+# def knowly(a, *, b, c):
+#     print(a, b, c)
+# knowly(1, c=3, b=2)
+# knowly(c = 3, b=2, a=1)
+# len(1, 2, 3)
+
+# def knowly(a, *, b='spam', c='ham'):
+#     print(a, b, c)
+
+# knowly(1)
+# knowly(1, c=3)
+# knowly(a=1)
+# knowly(c=3, b=2, a=1)
+# knowly(1,2)
+
+
+# def f(a, *b, **d, c=6): print(a,b,c,d) #ошибка
+# def f(a, *b, c=6, **d): print(a, b, c, d)
+# f(1,2,3,x = 4, y =5)
+# f(1,2,3,x = 4, y =5,  c=7)
+# f(1, *(2, 3), **dict(x=4, y=5))
+# f(1, *(2,3), **dict(x=4, y=5), c=7)
+# f(1, *(2, 3) , **dict(x=4, y=5, c=7))
+
+
+#------------------------------------------
+# def min1(*args):
+#     res = args[0]
+#     for arg in args[1:0]:
+#         if arg < res:
+#             res = arg
+#     return res
+
+# def min2(first, *rest):
+#     for arg in rest:
+#         if arg < first:
+#             first = arg
+#     return first
+
+# def min3(*args):
+#     tmp = list(args)
+#     tmp.sort()
+#     return tmp[0]
+
+# print(min1(3, 4, 1, 2))
+# print(min2("bb", 'aa', 'aa'))
+# print(min3([2,2], [1,1], [3,3]))
+
+# def minmax(test, *args):
+#     res = args[0]
+#     for arg in args[1:]:
+#         if test(arg, res):
+#             res = arg
+#     return res
+
+# def lessthan(x, y): return x < y
+# def grtrthan(x, y): return x > y
+
+# print(minmax(lessthan, 4, 2, 1, 5, 6, 3))
+# print(minmax(grtrthan, 4, 2, 1, 5, 6, 3))
+
+from inter2 import intersect, union
+
+# s1, s2, s3 = "SPAM", "SCAM", "SLAM"
+
+# print(intersect([1,2,3], (1,4)))
+# print(intersect(s1, s2), union(s1,s2))
+
+
+def tester(func, items, trace = True):
+    for i in range(len(items)):
+        items = items[1:] + items[:1]
+        if trace: print(items)
+        print(sorted(func(*items)))
+
+tester(intersect, ('a', 'abcdefg', 'abdst', 'albmncd'))
+tester(union, ('a', 'abcdefg', 'abdst', 'albmcnd'), False)
+tester(intersect,('ba', 'abcdefg', 'abdst', 'albmcnd'), False)
+
+
+print(intersect([1, 2, 1, 3], (1, 1, 4)))
+print(union([1,2,1,3], (1,1,4)))
+tester(intersect,('ababa', 'abcdefga', 'aaaab'), False)
