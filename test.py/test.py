@@ -2666,7 +2666,7 @@ b = 4
 # print(minmax(lessthan, 4, 2, 1, 5, 6, 3))
 # print(minmax(grtrthan, 4, 2, 1, 5, 6, 3))
 
-from inter2 import intersect, union
+# from inter2 import intersect, union
 
 # s1, s2, s3 = "SPAM", "SCAM", "SLAM"
 
@@ -2674,17 +2674,328 @@ from inter2 import intersect, union
 # print(intersect(s1, s2), union(s1,s2))
 
 
-def tester(func, items, trace = True):
-    for i in range(len(items)):
-        items = items[1:] + items[:1]
-        if trace: print(items)
-        print(sorted(func(*items)))
+# def tester(func, items, trace = True):
+#     for i in range(len(items)):
+#         items = items[1:] + items[:1]
+#         if trace: print(items)
+#         print(sorted(func(*items)))
 
-tester(intersect, ('a', 'abcdefg', 'abdst', 'albmncd'))
-tester(union, ('a', 'abcdefg', 'abdst', 'albmcnd'), False)
-tester(intersect,('ba', 'abcdefg', 'abdst', 'albmcnd'), False)
+# tester(intersect, ('a', 'abcdefg', 'abdst', 'albmncd'))
+# tester(union, ('a', 'abcdefg', 'abdst', 'albmcnd'), False)
+# tester(intersect,('ba', 'abcdefg', 'abdst', 'albmcnd'), False)
 
 
-print(intersect([1, 2, 1, 3], (1, 1, 4)))
-print(union([1,2,1,3], (1,1,4)))
-tester(intersect,('ababa', 'abcdefga', 'aaaab'), False)
+# print(intersect([1, 2, 1, 3], (1, 1, 4)))
+# print(union([1,2,1,3], (1,1,4)))
+# tester(intersect,('ababa', 'abcdefga', 'aaaab'), False)
+
+#-------------------------------------------------------------------------------------
+
+# def mysum(L):
+#     if not L:
+#         return 0
+#     else:
+#         return L[0] + mysum(L[1:])
+# print(mysum([1,2,3,4,5]))
+
+
+# def mysum(L):
+#     return 0 if not L else L[0] + mysum(L[1:])
+
+# def mysum(L):
+#     return L[0] if len(L) == 1 else L[0] + mysum(L[1:])
+
+# def mysum(L):
+#     first, *rest = L
+#     return first if not rest else first + mysum(rest)
+
+# print(mysum([1]))
+# print(mysum([1,2,3,4,5]))
+# print(mysum(('s', 'p', 'a', 'm')))
+# print(mysum(['spam', 'ham', 'eggs']))
+
+# def mysum(L):
+#     if not L: return 0
+#     return nonempty(L)
+
+# def nonempty(L):
+#     return L[0] + mysum(L[1:])
+# print(mysum([1.1, 2.2, 3.3, 4.4]))
+
+# L = [1,2,3,4,5]
+# sum = 0
+# while L:
+#     sum += L[0]
+#     L = L[1:]
+# print(sum)
+
+# L = [1,2,3,4,5]
+# sum = 0
+# for x in L: sum += x
+# print(sum)
+
+# def sumtree(L):
+#     tot = 0
+#     for x in L:
+#         if not isinstance(x, list):
+#             tot += x
+#         else:
+#             tot += sumtree(x)
+#     return tot
+# L = [1, [2, [3,4], 5], 6, [7,8]]
+# print(sumtree(L))
+
+# def sumtree(L):
+#     tot = 0
+#     items = list(L)
+#     while items:
+#         front = items.pop(0)
+#         if not isinstance(front, list):
+#             tot += front
+#         else:
+#             items.extend(front)
+#     return tot
+
+# L = [1, [2, [3,4], 5], 6, [7,8]]
+# print(sumtree(L))
+
+
+# def sumtree(L):
+#     tot = 0
+#     items = list(L)
+#     while items:
+#         front = items.pop(0)
+#         if not isinstance(front, list):
+#             tot += front
+#         else:
+#             items[:0] = front
+#     return tot
+
+# L = [1, [2, [3,4], 5], 6, [7,8]]
+# print(sumtree(L))
+
+#-----------------------------------------------
+
+# def echo(message):
+#     print(message)
+# echo('Direct call')
+# x = echo
+# x('Indirect call!')
+
+# def indirect(func, arg):
+#     func(arg)
+# indirect(echo, 'Argument call!')
+
+# schedule = [(echo, 'Spam'), (echo, 'Ham!')]
+# for(func, arg) in schedule:
+#     func(arg)
+
+# def make(label):
+#     def echo(message):
+#         print(label + ':' + message)
+#     return echo
+# F = make('Spam')
+# F('Ham!')
+# F('Eggs!')
+
+#--------------------------------------------------------
+
+# def func(a):
+#     b = 'spam'
+#     return b * a
+# print(func(8))
+# print(func.__name__)
+# print(dir(func))
+# print(func.__code__)
+# print(func.__code__.co_varnames)
+# print(func.__code__.co_argcount)
+
+
+# def func(a):
+#     b = 'spam'
+#     return b * a
+
+# print(func)
+# func.count = 0
+# func.count += 10
+# print(func.count)
+
+# func.handles = 'Button-Press'
+# print(func.handles)
+# print(dir(func))
+
+#-----------------------------------------------
+# def f(): pass
+# print(dir(f))
+# len(dir(f))
+# print([x for x in dir(f) if not x.startswith('__')])
+
+#------------------------------------------
+
+# def func(a: 'spam', b: (1,10), c: float) -> int:
+#     return a + b + c
+# print(func(1,2,10.1))
+# print(func.__annotations__)
+
+# def func(a: 'spam', b, c: 99):
+#     return a + b + c
+# print(func(1, 2, 3))
+# print(func.__annotations__)
+# for arg in func.__annotations__:
+#     print(arg, '=>', func.__annotations__[arg])
+
+
+# def func(a: 'spam' =  4, b: (1,10)= 5, c: float = 6) -> int:
+#     return a + b + c
+
+# print(func(1,2,3))
+# print(func(1, c=10))
+# print(func.__annotations__)
+
+
+#----------------------------------------------------------
+# def func(x,y,z): return x + y + z
+# print(func(2,3,4))
+
+# f = lambda x, y, z: x + y + z
+# print(f(2,3,4))
+
+# x = (lambda a= "free", b='fie': a+b)
+# print(x('wee'))
+
+
+# def knigts():
+#     title = 'Sir'
+#     action = (lambda x: title + ' ' + x)
+
+#     return action
+
+# act = knigts()
+# msg = act('robin')
+# print(msg)
+
+# L = [lambda x: x ** 2,
+#      lambda x: x ** 3,
+#      lambda x: x ** 4]
+
+# for f in L:
+#     print(f(2))
+# print(L[0](3))
+
+
+# key = 'got'
+# print({'already': (lambda: 2 + 2),
+#  'got': (lambda: 2 * 4),
+#  'one': (lambda: 2 ** 6)}[key]())
+
+
+# func = {'already': (lambda: 2 + 2),
+#  'got': (lambda: 2 * 4),
+#  'one': (lambda: 2 ** 6)}
+
+# print(func[key]())
+
+# def f1(): return 2+2
+# def f2(): return 2 * 4
+# def f3(): return 2 ** 6
+
+# key = 'one'
+# print({'arleady': f1, 'got': f2, 'one': f3}[key]())
+
+# lower = (lambda x, y: x if x < y else y)
+# print(lower('bb', 'aa'))
+# print(lower('aa', 'bb'))
+
+# import sys
+# showall = lambda x: list(map(sys.stdout.write, x))
+# t = showall(['spam\n', 'toast\n', 'eggs\n'])
+
+# showall = lambda x: [sys.stdout.write(line) for line in x]
+# t = showall(('bright\n', 'side\n', 'of\n', 'life\n'))
+
+# showall = lambda x: [print(line, end='') for line in x]
+# showall = lambda x: print(*x, sep='', end='')
+
+
+# def action(x):
+#     return (lambda y: x + y)
+
+# act = action(99)
+# print(act)
+# print(act(2))
+
+# action = (lambda x: (lambda y: x + y))
+# act = action(99)
+# print(act(3))
+# print(((lambda x: (lambda y: x + y)) (99)) (4))
+
+# import sys
+# from tkinter import Button, mainloop
+# x = Button(
+#     text= 'Press me',
+#     command=(lambda:sys.stdout.write('Spam\n')))
+# x.pack()
+# mainloop()
+
+#------------------------------------------------------------
+# counters = [1,2,3,4]
+# updated = []
+# for x in counters:
+#     updated.append(x + 10)
+# print(updated)
+
+# def inc(x): return x + 10
+# print(list(map(inc, counters)))
+# print(tuple(map(inc, counters)))
+
+# print(list(map((lambda x: x + 10), counters)))
+
+# def mymap(func, seq):
+#     res = []
+#     for x in seq: res.append(func(x))
+#     return res
+
+# print(list(map(inc, [1,2,3])))
+# print(mymap(inc, [1,2,3]))
+
+# print(pow(3, 4))
+# print(list(map(pow, [1,2,3], [2,3,4])))
+
+# print(list(map(inc, [1,2,3,4])))
+# print([inc(x) for x in [1,2,3,4]])
+
+#--------------------------------------------------
+
+# print(list(range(-5, 5)))
+# print(list(filter((lambda x: x > 0), range(-5, 5))))
+
+# res = []
+# for x in range(-5, 5):
+#     if x > 0:
+#         res.append(x)
+# print(res)
+
+# print([x for x in range(-5, 5) if x > 0])
+
+# from functools import reduce
+# print(reduce((lambda x, y: x + y), [1,2,3,4]))
+# print(reduce((lambda x, y: x * y), [1,2,3,4]))
+
+# L = [1,2,3,4]
+# res = L[0]
+# for x in L[1:]:
+#     res = res + x
+# print(res)
+
+# def myreduce(function, sequence):
+#     tally = sequence[0]
+#     for next in sequence[1:]:
+#         tally = function(tally, next)
+#     return tally
+
+# print(myreduce((lambda x, y: x + y), [1, 2, 3, 4, 5]))
+# print(myreduce((lambda x, y: x * y), [1, 2, 3, 4, 5]))
+
+import operator, functools
+functools.reduce(operator.add, [2,4,6])
+functools.reduce((lambda x, y: x + y), [2,4,6])
