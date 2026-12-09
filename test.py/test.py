@@ -2996,6 +2996,686 @@ b = 4
 # print(myreduce((lambda x, y: x + y), [1, 2, 3, 4, 5]))
 # print(myreduce((lambda x, y: x * y), [1, 2, 3, 4, 5]))
 
-import operator, functools
-functools.reduce(operator.add, [2,4,6])
-functools.reduce((lambda x, y: x + y), [2,4,6])
+# import operator, functools
+# functools.reduce(operator.add, [2,4,6])
+# functools.reduce((lambda x, y: x + y), [2,4,6])
+
+
+#------------------------------------------------------------
+# res = []
+# for x in 'spam':
+#     res.append(ord(x))
+# print(res)
+
+# res = list(map(ord, 'spam'))
+# print(res)
+
+# res = [ord(x) for x in 'spam']
+# print(res)
+
+# print([x ** 2 for x in range(10)])
+# print(list(map(lambda x: x ** 2, range(10))))
+
+# print([x for x in range(5) if x % 2 == 0])
+# print(list(filter((lambda x: x % 2 == 0), range(5))))
+
+# res = []
+# for x in range(5):
+#     if x % 2 == 0:
+#         res.append(x)
+# print(res)
+
+# print([x ** 2 for x in range(10) if x % 2 == 0])
+# print(list(map((lambda x: x ** 2), filter(lambda x: x % 2 == 0, range(10)))))
+
+# res = [x + y for x in [0, 1, 2] for y in [100,200,300]]
+# print(res)
+
+# res = []
+# for x in [0,1,2]:
+#     for y in [100, 200, 300]:
+#         res.append(x + y)
+# print(res)
+
+# print([x+y for x in 'spam' if x in 'sm' for y in 'SPAM' if y in ('P', 'A')])
+
+# print([x + y + z for x in 'spam' if x in 'sm'
+#        for y in 'SPAM' if y in ('P', 'A')
+#        for z in '123' if z > '1'])
+
+# print([(x, y) for x in range(5) if x % 2 == 0 for y in range(5) if y % 2 == 1])
+
+# res = []
+# for x in range(5):
+#     if x % 2 == 0:
+#         for y in range(5):
+#             if y % 2 == 1:
+#                 res.append((x, y))
+# print(res)
+
+# for x in range(5):
+#     if x % 2 == 0:
+#         for y in range(5):
+#             if y % 2 == 1:
+#                print((x, y), end=', ')
+
+# M = [[1,2,3], [4,5,6], [7,8,9]]
+# print(M[1], M[1][2])
+
+# print([row[1] for row in M])
+# print([M[row][1] for row in (0,1,2)])
+
+# for i in range(len(M)):
+#     print(M[i][1], end=' ')
+
+# print([M[i][i] for i in range(len(M))])
+
+# print([M[i][len(M)-1-i] for i in range(len(M))])
+
+# L = [[1,2,3], [4,5,6]]
+# for i in range(len(L)):
+#     for j in range(len(L[i])):
+#         L[i][j] += 10
+# print(L)
+
+# print([col + 10 for row in M for col in row])
+# print([[col + 10 for col in row] for row in M])
+# print([[col + 10 for row in M for col in  row]])
+
+# res = []
+# for row in M:
+#     for col in row:
+#         res.append(col + 10)
+# print(res)
+
+# res = []
+# for row in M:
+#     tmp = []
+#     for col in row:
+#         tmp.append(col + 10)
+#     res.append(tmp)
+
+
+# print([[col + 10 for col in row] for row in M])
+
+
+# M = [[1,2,3], [4,5,6], [7,8,9]]
+# N = [[2,2,2], [3,3,3], [4,4,4]]
+
+# print([M[row][col] * N[row][col] for row in range(3) for col in range(3)])
+# print([[M[row][col] * N[row][col] for col in range(3)] for row in range(3)])
+# print([[M[row][col] * N[row][col] for row in range(3)] for col in range(3)])
+
+# res = []
+# for row in range(3):
+#     tmp = []
+#     for col in range(3):
+#         tmp.append(M[row][col] * N[row][col])
+#     res.append(tmp)
+# print(res)
+
+# res = []
+# for row in range(3):
+#     tmp = []
+#     for col in range(3):
+#         tmp.append(M[row][col] * N[row][col])
+#         print(tmp)
+#         res.append(tmp)
+# print(res)
+
+
+
+# print([[col1 * col2 for (col1, col2) in zip(row1, row2)] for (row1, row2) in zip(M,N)])
+
+# res = []
+# for (row1, row2) in zip(M, N):
+#     tmp = []
+#     for (col1, col2) in zip(row1, row2):
+#         tmp.append(col1 * col2)
+#     res.append(tmp)
+# print(res)
+
+#------------------------------------
+# print(open('myfile.txt').readlines())
+# print([line.rstrip() for line in open('myfile.txt').readlines()])
+# print([line.rstrip() for line in open('myfile.txt')])
+# print(list(map((lambda line: line.rstrip()), open('myfile.txt'))))
+# print(list(map((lambda line: line.rstrip()), open('myfile.txt').readlines())))
+
+# listoftuple = [('bob', 35, 'mgr'), ('sue', 40, 'dev')]
+# print([age for (name, age, job) in listoftuple])
+# print(list(map((lambda row: row[1]), listoftuple)))
+
+#--------------------------------------------------------
+
+# def gensquares(N):
+#     for i in range(N):
+#         yield i ** 2
+
+# for i in gensquares(5):
+#     print(i, end=' : ')
+
+# x = gensquares(4)
+# print(x)
+# print(next(x))
+# print(next(x))
+# print(next(x))
+# print(next(x))
+# # print(next(x)) error
+
+# for i in gensquares(5):
+#     print(i, end=' : ')
+
+
+# def buildsquares(n): 
+#     res = []
+#     for i in range(n): res.append(i ** 2)
+#     return res
+
+# for x in buildsquares(5): print(x, end= ' : ')
+# print()
+# for x in [n ** 2 for n in range(5)]:
+#     print(x, end=' : ')
+# print()
+# for x in map((lambda n: n ** 2), range(5)):
+#     print(x, end= ' : ')
+
+# def ups(line):
+#     for sub in line.split(','):
+#         yield sub.upper()
+
+# print(tuple(ups('aaa,bbb,ccc')))
+# print({i: s for(i,s) in enumerate(ups('aaa,bbb,ccc'))})
+
+
+# def gen():
+#     for i in range(5):
+#         X = yield i
+#     print(X)
+# G = gen()
+# # print(next(G))
+# # print(G.send(77))
+# # print(G.send(88))
+# # print(next(G))
+# next(G)
+# G.send(100)
+# next(G)
+# next(G)
+# next(G)
+# G.send(200)
+
+# print([x ** 2 for x in range(4)])
+# print((x ** 2 for x in range(4)))
+# print(list(x ** 2 for x in range(4)))
+# print([(x ** 2 for x in range(4))])
+
+
+# G = (x ** 2 for x in range(4))
+# print(iter(G) is G)
+
+# print(next(G))
+# print(next(G))
+# print(next(G))
+# print(next(G))
+# print(next(G))
+
+# for num in (x ** 2 for x in range(4)):
+#     print('%s, %s' % (num, num / 2.0))
+
+# print(''.join(x.upper() for x in 'aaa,bbb,ccc'.split(',')))
+# a, b, c = (x + '\n' for x in 'aaa,bbb,ccc'.split(','))
+# print(a,c)
+
+# l, *o = (x + '\n' for x in 'aaa,bbb,ccc'.split(','))
+# print(o)
+
+# print(sum(x ** 2 for x in range(4)))
+# print(sorted(x ** 2 for x in range(4)))
+# print(sorted((x ** 2 for x in range(4)), reverse=True))
+# print(sorted([x ** 2 for x in range(4)], reverse=True))
+
+
+# print(list(map(abs, (-1, -2, 3, 4))))
+# print(list(abs(x) for x in (-1, -2, 3, 4)))
+# print([abs(x) for x in (-1, -2, 3, 4)])
+# print(list(map(lambda x: x * 2, (1,2,3,4))))
+# print(list(x * 2 for x in (1,2,3,4)))
+# print([x * 2 for x in (1,2,3,4)])
+
+
+# line = 'aaa,bbb,ccc'
+# print(''.join([x.upper() for x in line.split(',')]))
+# print(''.join(x.upper() for x in line.split(',')))
+# print(''.join(map(str.upper, line.split(','))))
+# print(''.join(x.upper() * 2 for x in line.split(',')))
+# print(''.join(map(lambda x: x.upper() * 2, line.split(','))))
+
+# print([x * 2 for x in [abs(x) for x in (-1, -2, 3, 4)]])
+# print(list(map(lambda x: x * 2, map(abs, (-1, -2, 3, 4)))))
+# print(list(x * 2 for x in (abs(x) for x in (-1,-2, 3, 4))))
+
+# import math
+# print(list(map(math.sqrt, (x ** 2 for x in range(4)))))
+# print(list(map(abs, map(abs, map(abs, (-1, 0, 1))))))
+# print(list(abs(a) for a in (abs(f) for f in (abs(x) for x in(-1, 0, 1)))))
+
+# line = 'aa bbb c'
+# print(''.join(x for x in line.split() if len(x) > 1))
+# print(''.join(filter(lambda x: len(x) > 1, line.split())))
+
+# print(''.join(x.upper() for x in line.split() if len(x) > 1))
+# print(''.join(map(str.upper, filter(lambda x: len(x) > 1, line.split()))))
+
+# print(''.join(x.upper() for x in line.split() if len(x) > 1))
+
+# res = ''
+# for x in line.split():
+#     if len(x) > 1:
+#         res += x.upper()
+# print(res)
+
+# G = (c * 4 for c in 'SPAM')
+# print(list(G))
+# print(list(G))
+
+# def timesfour(S):
+#     for c in S:
+#         yield c * 4
+# G = timesfour('spam')
+# print(list(G))
+# print(list(G))
+
+# print(list(timesfour('SPAM')))
+# print(list(timesfour('SPAM')))
+
+
+# G = (c * 4 for c in 'SPAM')
+# I = iter(G)
+# print(next(I))
+# print(next(I))
+
+# line = 'aa bbb c'
+# print(''.join(x.upper() for x in line.split() if len(x)> 1))
+
+# def gensub(line):
+#     for x in line.split():
+#         if len(x) > 1:
+#             yield x.upper()
+# print(''.join(gensub(line)))
+
+# G = (print(c * 4 )for c in 'SPAM')
+# I1 = iter(G)
+# next(I1)
+# next(I1)
+# I2 = iter(G)
+# next(I2)
+# next(G)
+
+
+# def timesfour(S):
+#     for c in S:
+#         yield print(c * 4)
+# G = timesfour('spam')
+# print(iter(G) is G)
+# I1, I2 = iter(G), iter(G)
+# next(I1)
+# next(I1)
+# next(I2)
+
+# L = [1,2,3,4]
+# I1, I2 = iter(L), iter(L)
+# print(next(I1))
+# print(next(I1))
+# print(next(I2))
+
+# del L[2:]
+# next(I1)
+
+#--------------------
+# def both(N):
+#     for i in range(N): yield i
+#     for i in (x ** 2 for x in range(N)): yield i
+# print(list(both(5)))
+
+# def both(N):
+#     yield from range(N)
+#     yield from (x ** 2 for x in range(N))
+
+# print(list(both(5)))
+# print(' : '.join(str(i) for i in both(5)))
+
+#------------------------------------------
+
+# D = {'a': 1, 'b': 2, 'c': 3}
+# x = iter(D)
+# print(next(x))
+# print(next(x))
+
+# for key in D:
+#     print(key, D[key])
+
+
+# import os
+# for (root, subs, files) in os.walk('.'):
+#     for name in files:
+#         if name.startswith('call'):
+#             print(root, name)
+
+# def f(a,b,c): print('%s, %s, and %s' % (a,b,c))
+# f(0,1,2)
+# f(*range(3))
+# f(*(i for i in range(3)))
+
+# def f(a,b,c): print('%s, %s, and %s' % (a,b,c))
+# D = dict(a='Bob', b='dev', c=40.5) 
+# print(D)
+# f(a='Bob', b='dev', c=40.5)
+# f(**D)
+# f(*D)
+# f(*D.values())
+# f(*D.items())
+
+# for x in 'spam' : print(x.upper(), end=' ')
+# list(print(x.upper(), end=' ') for x in 'spam')
+# print(*(x.upper() for x in 'spam'))
+
+#--------------------------------------
+# L, S = [1,2,3], 'spam'
+# for i in range(len(S)):
+#     S = S[1:] + S[:1]
+#     print(S, end=' ')
+
+# for i in range(len(L)):
+#     L = L[1:] + L[:1]
+#     print(L, end=' ')
+
+
+# def scramble(seq):
+#     res = []
+#     for i in range(len(seq)):
+#         res.append(seq[i:] + seq[:i])
+#     return res
+# print(scramble('spam'))
+
+# def scramble(seq):
+#     return [seq[i:] + seq[:i] for i in range(len(seq))]
+# print(scramble('spam'))
+
+# for x in scramble((1,2,3)):
+#     print(x, end=' ')
+
+# def scramble(seq):
+#     for i in range(len(seq)):
+#         seq = seq[1:] + seq[:1]
+#         yield seq
+
+# def scramble(seq):
+#     for i in range(len(seq)):
+#         yield seq[i:] + seq[:i]
+
+# print(list(scramble('spam')))
+# print(*(scramble('spam')))
+# print(next(scramble('spam')))
+
+# print(list(scramble((1,2,3))))
+# print(*(scramble((1,2,3))))
+
+# for x in scramble((1,2,3)):
+#     print(x, end=' ')
+
+# S = 'spam'
+# G = (print(S[i:] + S[:i], end=' ') for i in range(len(S)))
+# L = list(G)
+# print(L)
+
+# S = 'spam'
+# G = (S[i:] + S[:i] for i in range(len(S)))
+# L = list(G)
+# print(L)
+
+# S = 'spam'
+# F = lambda seq: (seq[i:] + seq[:i] for i in range(len(seq)))
+# print(F(S))
+# print(list(F(S)))
+# print(list(F([1,2,3])))
+# L = F(S)
+# print(next(L))
+# print(next(L))
+# print(next(L))
+# print(next(L))
+
+# for x in F((1,2,3)):
+#     print(x, end=' ')
+
+
+# from scramble import scramble
+# from inter2 import intersect, union
+
+# def tester(func, items, trace=True):
+#     for args in scramble(items):
+
+#         if trace: print(args)
+#         print(sorted(func(*args)))
+# tester(intersect, ('aab', 'abcde', 'ababab'))
+
+# print(*('aab', 'abcde', 'ababab'))
+
+# tester(intersect, ([1,2], [2,3.4], [1,6,2,7,3]), False)
+# tester(intersect, ([3,1,2,], [2,3,4], [1,6,2,7,3]))
+
+#-----------------------------------------------------------
+# from scramble import scramble
+# from permute import permute1, permute2
+# print(list(scramble('abc')))
+
+# print(permute1('abc'))
+# print(list(permute2('abc')))
+
+# G = permute2('abc')
+# print(next(G))
+# print(next(G))
+# print(next(G))
+# print(next(G))
+# print(next(G))
+# print(next(G))
+# # print(next(G))
+
+# for x in permute2('abc'): print(x)
+
+# print(permute1('spam') == list(permute2('spam')))
+# print(len(list(permute2('spam'))), len(list(scramble('spam'))))
+# L = permute2('spam')
+# print(len(next(L)), len((permute1('spam'))))
+# print(len(next(permute2('spam'))), len(permute1('spam')))
+
+# print(list(scramble('spam')))
+# print(list(permute2('spam')))
+
+#---------------------------------------
+
+# import math
+# print(math.factorial(10))
+# from permute import permute1, permute2
+# seq = list(range(10))
+# p1 = permute1(seq)
+# # print(len(p1,) , p1[0], p1[1])
+
+# p2 = permute2(seq)
+# # print(next(p2))
+# # print(next(p2))
+
+# p2 = list(permute2(seq))
+# print(p1 == p2)
+
+#------------------------------------
+
+# S1 = 'abc'
+# S2 = 'xyz123'
+# print(list(zip(S1, S2)))
+# print(list(zip([-2,-1,0,1,2])))
+# print(list(zip([1,2,3], [2,3,4,5])))
+
+# print(list(map(abs, [-2, -1, 0, 1, 2])))
+# print(list(map(pow, [1,2,3], [2,3,4,5])))
+
+# print(list(map(lambda x, y: x + y, open('script2.py'), open('script2.py'))))
+
+# print([x + y for (x,y) in zip(open('script2.py'), open('script2.py'))])
+
+
+# def mymap(func, *seqs):
+#     res = []
+#     for args in zip(*seqs):
+#         res.append(func(*args))
+#     return res
+# print(mymap(abs, [-2, -1, 0, 1, 2]))
+# print(mymap(pow, [1,2,3], [2,3,4,5]))
+
+
+# def mymap(func, *seqs):
+#    return [func(*args) for args in zip(*seqs)]
+
+# print(mymap(abs, [-2,-1, 0, 1, 2]))
+# print(mymap(pow, [1,2,3], [2,3,4,5]))
+
+# def mymap(func, *seqs):
+#     for args in zip(*seqs):
+#         yield func(*args)
+
+# print(list(mymap(abs, [-2,-1, 0, 1, 2])))
+# print(list(mymap(pow, [1,2,3], [2,3,4,5])))
+
+
+# def mymap(func, *seqs):
+#     return (func(*args) for args in zip(*seqs))
+
+# print(list(mymap(abs, [-2,-1, 0, 1, 2])))
+# print(list(mymap(pow, [1,2,3], [2,3,4,5])))
+
+# def myzip(*seqs):
+#     seqs = [list(S) for S in seqs]
+#     res = []
+#     while all(seqs):
+#         res.append(tuple(S.pop(0) for S in seqs))
+#     return res
+
+# def mymapPad(*seqs, pad=None):
+#     seqs = [list(S) for S in seqs]
+#     res = []
+#     while any(seqs):
+#         res.append(tuple((S.pop(0) if S else pad) for S in seqs))
+#     return res
+
+# S1, S2 = 'abc', 'xyz123'
+# print(myzip(S1,S2))
+# print(mymapPad(S1,S2))
+# print(mymapPad(S1,S2, pad=99))
+
+#-----------------------------
+# def myzip(*seqs):
+#     seqs = [list(S) for S in seqs]
+#     while all(seqs):
+#         yield tuple(S.pop(0) for S in seqs)
+
+# def mymapPad(*seqs, pad=None):
+#     seqs = [list(S) for S in seqs]
+#     while any(seqs):
+#         yield tuple((S.pop(0) if S else pad) for S in seqs)
+
+# S1, S2 = 'abc', 'xyz123'
+# print(list(myzip(S1, S2)))
+# print(list(mymapPad(S1, S2, pad=99)))
+
+#--------------------------------------
+
+# def myzip(*seqs):
+#     minlen = min(len(S) for S in seqs)
+#     return [tuple(S[i] for S in seqs) for i in range(minlen)]
+
+# def mymapPad(*seqs, pad=None):
+#     maxlen = max(len(S) for S in seqs)
+#     index = range(maxlen)
+#     return [tuple((S[i] if len(S) > i else pad) for S in seqs) for i in index]
+
+# S1, S2 = 'abc', 'xyz123'
+# print(myzip(S1,S2))
+# print(mymapPad(S1,S2))
+# print(mymapPad(S1,S2, pad=99))
+
+#-------------------------------------------------------------------------------------
+
+# def myzip(*seqs):
+#     minlen = min(len(S) for S in seqs)
+#     return (tuple(S[i] for S in seqs) for i in range(minlen))
+# S1, S2 = 'abc', 'xyz123'
+# print(list(myzip(S1,S2)))
+
+# def myzip(*args):
+#     iters = list(map(iter, args))
+#     while iters:
+#         res = [next(i) for i in iters]
+#         yield tuple(res)
+# print(list(myzip('abc', 'lmnop'))) //не акутально для 3.7
+#-------------------------------------------------------------------------------
+
+# print([x * x for x in range(10)])
+# print((x * x for x in range(10)))
+# print({x * x for x in range(10)})
+# print({x : x * x for x in range(10)})
+
+# (X for X in range(5))
+# X                             #ошибка 
+
+# X = 99
+# [X for X in range(5)]         #локализует включения
+# print(X)
+ 
+# Y = 99
+# for Y in range(5): pass         #операторы циклов не локализуют
+# print(Y)
+
+# X = 'aaa'
+# def func () :
+#     Y ='bbb'
+#     X = 'sss'
+#     print (''.join(Z for Z in X + Y)) 
+
+# func()
+# print(X)
+
+#----------------------------
+
+# print({x * x for x in range(10)})
+# print({x: x * x for x in range(10)})
+# print(set(x * x for x in range(10)))
+# print(dict((x, x * x)for x in range(10)))
+
+# res = set()
+# for x in range(10):
+#     res.add(x * x)
+# print(res)
+# print(x)
+
+# res = {}
+# for x in range(10):
+#     res[x] =  x * x
+# print(res)
+# print(x)
+
+# G = ((x, x * x) for x in range(10))
+# print(next(G))
+# print(next(G))
+
+# print([x * x for x in range(10) if x % 2 == 0])
+# print({x * x for x in range(10) if x % 2 == 0})
+# print({x : x * x for x in range(10) if x % 2 == 0})
+
+# print([x + y for x in [1,2,3] for y in [4,5,6]])
+# print({x + y for x in [1,2,3] for y in [4,5,6]})
+# print({x: y for x in [1,2,3] for y in [4,5,6]})
+# print({x: x + y for x in [1,2,3] for y in [4,5,6]})
+
+print({x + y for x in 'ab' for y in 'cd'})
+print({x + y: (ord(x), ord(y)) for x in 'ab' for y in 'cd'})
+print({k * 2 for k in ['spam', 'ham', 'suasage'] if k[0] == 's'})
+print({k.upper(): k * 2 for k in ['spam', 'ham', 'suasage'] if k[0] == 's'})
