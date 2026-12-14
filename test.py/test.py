@@ -3589,12 +3589,12 @@ b = 4
 #--------------------------------------
 
 # def myzip(*seqs):
-#     minlen = min(len(S) for S in seqs)
+#     minlen = min(len(S) for S in seqs)   #я как понимаю мин эт функция которая вбирает в себя значени и выдает меньшее с максом наоборот
 #     return [tuple(S[i] for S in seqs) for i in range(minlen)]
 
 # def mymapPad(*seqs, pad=None):
 #     maxlen = max(len(S) for S in seqs)
-#     index = range(maxlen)
+#     index = range(maxlen)                         #зачем эь лишняя строка могли в списке включения эт записать
 #     return [tuple((S[i] if len(S) > i else pad) for S in seqs) for i in index]
 
 # S1, S2 = 'abc', 'xyz123'
@@ -3675,7 +3675,138 @@ b = 4
 # print({x: y for x in [1,2,3] for y in [4,5,6]})
 # print({x: x + y for x in [1,2,3] for y in [4,5,6]})
 
-print({x + y for x in 'ab' for y in 'cd'})
-print({x + y: (ord(x), ord(y)) for x in 'ab' for y in 'cd'})
-print({k * 2 for k in ['spam', 'ham', 'suasage'] if k[0] == 's'})
-print({k.upper(): k * 2 for k in ['spam', 'ham', 'suasage'] if k[0] == 's'})
+# print({x + y for x in 'ab' for y in 'cd'})
+# print({x + y: (ord(x), ord(y)) for x in 'ab' for y in 'cd'})
+# print({k * 2 for k in ['spam', 'ham', 'suasage'] if k[0] == 's'})
+# print({k.upper(): k * 2 for k in ['spam', 'ham', 'suasage'] if k[0] == 's'})
+
+# print(next((x for x in 'lol')))
+# print([next((x for x in 'lol'))])
+# print([x for x in 'lol'])
+
+#-------------------------------------------------------
+
+# from timer0 import timer
+# print(timer(pow, 2, 1000))
+# print(timer(str.upper, 'spam'))
+
+#-------------------------------------------
+
+# import timer
+# print(timer.total(1000, pow, 2, 1000)[0])
+# print(timer.total(1000, str.upper, 'spam'))
+# print(timer.bestof(1000, str.upper, 'spam'))
+# print(timer.bestof(1000, pow, 2, 1000000)[0])
+# print(timer.bestof(50, timer.total, 1000, str.upper, 'spam'))
+# print(timer.bestoftotal(50, 1000, str.upper, 'spam'))
+
+#--------------------------------------------------------------
+
+# import sys, timer2, timeseqs2
+# for test in (timeseqs2.forLoop, timeseqs2.listComp, timeseqs2.mapCall, timeseqs2.genExpr, timeseqs2.genFunc):
+#     (total, result) = timer2.bestoftotal(test, _reps1=5, _reps=1000)
+#     print('%-9s: %.5f => [%s...%s]' % (test.__name__, total, result[0], result[-1]))
+
+# print('%-9s: %.5f => [%s...%s]' % (test.__name__, total, result[0], result[-1]))
+
+
+from timer2 import total, bestof, bestoftotal
+# print(total(pow,2,1000)[0])
+# print(total(pow, 2, 1000, _reps=1000)[0])
+# print(total(pow, 2, 1000, _reps=1000000)[0])
+# print(bestof(pow, 2, 10000)[0])
+# print(bestof(pow, 2, 100000, _reps=30)[0])
+
+# print(bestoftotal(str.upper, 'spam', _reps1=30, _reps=1000))
+# print(bestof(total, str.upper, 'spam', reps=30))
+
+# def spam(a,b,c,d): return (a+b+c+d)
+
+# print(total(spam, 1, 2, c=3, d=4, _reps=1000))
+# print(total(spam, 1, 2, 3, 4, _reps=1000))
+
+# print(bestof(spam, 1, 2, c=3, d=4, _reps=1000))
+
+# print(bestoftotal(spam, 1, 2, c=3, d=4, _reps1=1000, _reps=1000))
+
+# print(bestoftotal(spam, *(1,2),  _reps1=1000, _reps=1000, **dict(c=3, d=4)))
+
+#-------------------------------------------------------
+
+# import timeit
+# # print(min(timeit.repeat(stmt="[x ** 2 for x in range(1000)]", number=1000, repeat=5)))
+
+# print(min(timeit.repeat(number=10000, repeat=3, stmt="L = [1,2,3,4,5]\nfor i in range(len(L)): L[i] += 1")))
+
+# print(min(timeit.repeat(number=10000, repeat=3,
+#                         stmt="L = [1,2,3,4,5]\ni=0\nwhile i < len(L):\n\tL[i] += 1\n\ti+=1")))
+
+# print(min(timeit.repeat(number=10000, repeat=3, stmt="L = [1, 2, 3, 4, 5]\nM= [x + 1 for x in L]")))
+
+#---------------------------------------------------
+
+# from timeit import repeat
+# print(min(repeat(number=1000, repeat=3,
+#             setup='from mins import min1, min2, min3\n'
+#               'vals=list(range(1000))',
+# stmt= 'min3(*vals)')))
+
+#------------------------------------------
+
+# import timeit
+# print(timeit.timeit(stmt='[x ** 2 for x in range(1000)]', number=1000))
+# print(timeit.timeit(stmt='(x ** 2 for x in range(1000))', number=1000))
+# print(timeit.timeit(stmt='{x ** 2 for x in range(1000)}', number=1000))
+
+# print(timeit.Timer(stmt='[x ** 2 for x in range(1000)]').timeit(1000))
+# print(timeit.repeat(stmt='[x ** 2 for x in range(1000)]', number=1000, repeat=3))
+
+# def testcase():
+#     y = [x ** 2 for x in range(1000)]
+# print(min(timeit.repeat(stmt=testcase, number=1000, repeat=3)))
+
+#------------------------------------------------------------------
+
+# X = 99
+# def selector():
+#     import __main__
+#     print(__main__.X)
+#     X = 88
+#     print(X)
+# selector()
+# print(X)
+
+#------------------------------
+
+# def saver(x=[]):
+#     x.append(1)
+#     print(x)
+
+# saver([2])
+# saver()
+# saver()
+# saver()
+
+# def saver(x=None):
+#     if x is None:
+#         x = []
+#     x.append(1)
+#     print(x)
+
+# saver([2])
+# saver()
+# saver()
+
+# def saver():
+#     saver.x.append(1)
+#     print(saver.x)
+
+# saver.x= []
+# saver()
+# saver()
+
+def proc(x):
+    print(x)
+
+x = proc('testing 123...')
+proc(x)
