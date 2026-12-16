@@ -1,0 +1,11 @@
+def copyDict(dict):
+    res = {}
+    for x in dict:
+        res[x] = dict[x]
+    return res
+
+d = {'a':1, 'b':2, 'c':3}
+b = copyDict(d)
+d.clear()
+print(b)
+print(d)
