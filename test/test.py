@@ -3805,10 +3805,15 @@ from timer2 import total, bestof, bestoftotal
 # saver()
 # saver()
 
-def proc(x):
-    print(x)
+# def proc(x):
+#     print(x)
 
-x = proc('testing 123...')
-proc(x)
+# x = proc('testing 123...')
+# proc(x)
 
-679
+#---------------------------------
+
+# import changer
+# changer.printer()
+
+792
