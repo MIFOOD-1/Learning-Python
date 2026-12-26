@@ -14,3 +14,7 @@ def test(object):
     res['countLines'] = countLines(object)
     res['countChars'] = countChars(object)
     return res
+
+
+if __name__ == '__main__':
+   print(test(r'C:\Users\elinb\Desktop\Lesson\Part5\mymod2.py'))
