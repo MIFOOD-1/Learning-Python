@@ -5,7 +5,8 @@ def countLines(object):
 
 
 def countChars(object):
-    return len(open(object).read())
+    with open(object) as file:
+        return len(file.read())
 
 
 def test(object):
